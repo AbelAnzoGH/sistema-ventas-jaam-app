@@ -1,0 +1,56 @@
+<!-- @AUTH ABEL ANZO --> 
+<div class="container">
+    <div class="row">
+        <div class="col">
+            <h1>Usuarios</h1>
+        </div>
+    </div>
+    <div>
+        <div class="col text-end">
+            <button mat-flat-button color="Primary" (click)="onOpenModal()">
+                <mat-icon>add</mat-icon>
+                Agregar
+            </button>
+        </div>
+    </div>
+    <!-- Tabla con los usuarios en el sistema -->
+     <div class="row mt-3">
+        <div class="col responsive">
+            <table class="table table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nombre</th>
+                        <th>Apellidos</th>
+                        <th>Nombre de Usuarios</th>
+                        <th>Fecha de Registro</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (usuario of usuarios; track usuario.id; let i = $index) {
+                        <tr>
+                            <td class="text-center">{{ i + 1 }}</td>
+                            <td>{{ usuario.name }}</td>
+                            <td>{{ usuario.lastname }}</td>
+                            <td>{{ usuario.username }}</td>
+                            <td class="text-center">{{ usuario.created_at | date: 'dd/mm/yyyy' }}</td>
+                            <td class="text-center">
+                                <button type="button" matButton="tonal" (click)="onOpenModal(usuario)"><mat-icon>edit</mat-icon>Editar</button>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" matButton="tonal" (click)="onEliminar(usuario)"><mat-icon>delete</mat-icon>Eliminar</button>
+                            </td>
+                        </tr>
+                    } @empty {
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                no hay datos
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+     </div>
+</div>

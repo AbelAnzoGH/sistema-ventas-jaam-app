@@ -1,0 +1,18 @@
+.example-card {
+  max-width: 400px;
+}
+
+.example-header-image {
+  background-image: url('https://material.angular.dev/assets/img/examples/shiba1.jpg');
+  background-size: cover;
+}
+/* styles.scss o app.component.scss */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Obliga al contenedor a medir toda la pantalla */
+}
+
+main {
+  flex: 1; /* Esto hace que el contenido crezca y empuje al footer hacia abajo */
+}

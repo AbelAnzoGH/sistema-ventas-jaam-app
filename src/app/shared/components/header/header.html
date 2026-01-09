@@ -1,0 +1,59 @@
+<mat-toolbar class="shadow-sm mb-4" container-background-color="black">
+    <a routerLink="/home">
+        <span class="material-symbols-outlined">
+            <mat-icon>sports_rugby</mat-icon>
+            LIGADOLORENSEDETOCHO
+        </span>
+    </a> <!-- Contiene el nobre de mi página-->
+    <a routerLink="/equipos">
+        <span>Equipos</span>
+    </a>
+    <a routerLink="/historia">
+        <span>Historia</span>
+    </a>
+    <a routerLink="/galeria">
+        <span>Galería </span>
+    </a>
+    <a routerLink="/contacto">
+        <span>Contacto</span>
+    </a>
+    <a routerLink="/calendario">
+        <span>Calendario</span>
+    </a>
+
+    <span class="spacer"></span>
+    @if (!isLogged) {
+        <button mat-button class="small-button" (click)="onNavigate()">
+            Iniciar Sesión
+        </button>
+    } @else {
+        <button mat-button class="small-button" [matMenuTriggerFor]="lista">
+            {{ data.name + ' ' + data.lastname }}
+            <mat-icon>expand_more</mat-icon>
+        </button>
+
+        <mat-menu #lista="matMenu">
+            @if(data) {
+                <div class="text-center p-2">
+                    <img height="72" width="72" class="m-2 center" style="border-radius: 50%;" src="https://material.angular.dev/assets/img/examples/shiba1.jpg">
+                    <br>
+                    <div>
+                        {{ data.name }}<br>
+                        {{ data.lastname }}
+                    </div>
+                </div>
+            }
+            @for (menu of menus; track menu){
+                <button mat-menu-item [routerLink]="menu.ruta">
+                    <mat-icon>{{ menu.icon }}</mat-icon>
+                    <span>{{ menu.nombre }}</span>
+                </button>
+            }
+            <mat-divider></mat-divider>
+            <button mat-menu-item (click)="onLogout()">
+                <mat-icon>logout</mat-icon>
+                Cerrar Sesión
+            </button>
+        </mat-menu>
+    }
+</mat-toolbar>

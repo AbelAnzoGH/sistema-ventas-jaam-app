@@ -1,0 +1,1 @@
+ng generate module pages/galeria --route galeria -m app  

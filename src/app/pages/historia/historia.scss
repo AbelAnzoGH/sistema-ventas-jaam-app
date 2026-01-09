@@ -1,0 +1,8 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%; /* Ajusta este valor según el tamaño de tu header */
+}
+.content-wrapper {
+  flex: 1;
+}
